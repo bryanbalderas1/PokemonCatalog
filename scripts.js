@@ -1023,32 +1023,46 @@ function showCards() {
 
 
 function showLegend() {
-  const searchInput = document.getElementById('typeSearch');
+
+  //Connecting To HTML
+  const searchInput = document.getElementById('nameSearch');
+  const typeDropdown = document.getElementById('typeFilter');
   const legendaryCheckbox = document.getElementById('legendaryFilter');
   const sortOrder = document.getElementById('sortOrder');
   const cardContainer = document.getElementById('card-container');
 
+  // List
+  let filteredPokemon = [...myPokemon];
 
-  let filteredPokemon = [...myPokemon]; filteredPokemon
-
+  //Search Bar
   const searchTerm = searchInput.value.toLowerCase();
   if (searchTerm) {
     filteredPokemon = filteredPokemon.filter(p => 
-      p.type.toLowerCase().includes(searchTerm)
+      p.name.toLowerCase().includes(searchTerm)
     );  
   }
 
+  //Filter By Type
+  const selectType = typeDropdown.value;
+  if (selectType !== "all") {
+    filteredPokemon = filteredPokemon.filter(p =>
+      p.type.includes(selectType)
+    );
+  }
 
+  // Filter By Legendary 
   if (legendaryCheckbox.checked) {
     filteredPokemon = filteredPokemon.filter(p => p.legendary === true);
   }
 
+  // Alphabetical Order
   if (sortOrder.value === "az") {
     filteredPokemon.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sortOrder.value === "za") {
     filteredPokemon.sort((a, b) => b.name.localeCompare(a.name));
   }
 
+  //Cards
   cardContainer.innerHTML = "";
   const templateCard = document.querySelector(".card");
 
@@ -1065,6 +1079,8 @@ document.addEventListener("DOMContentLoaded", () => {
   showLegend();
 
   document.getElementById('legendaryFilter').addEventListener('change', showLegend);
-  document.getElementById('typeSearch').addEventListener('input', showLegend);
+  document.getElementById('nameSearch').addEventListener('input', showLegend);
   document.getElementById('sortOrder').addEventListener('change', showLegend);
+  document.getElementById('typeFilter').addEventListener('change', showLegend);
+
 });
