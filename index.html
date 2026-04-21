@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head> <meta charset="UTF-8">
+    <title>Generation 1 Pokémon | Home</title>
+    <meta name="description" content="A Catalog of Pokemon" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="text/javascript" src="scripts.js"></script>
+  </head>
+
+  <body>
+    <header class="main-header">
+      <h1 class="title">Generation 1 Pokémon</h1>
+    </header>
+    <div class ="controls">
+      <input type="text" id="typeSearch" placeholder="Search by type">
+      <select id="sortOrder">
+        <option value="default">Sort: Default</option>
+        <option value="az">A-Z</option>
+        <option value="za">Z-A</option>
+      </select>
+      <label>
+        <input type="checkbox" id="legendaryFilter"> Legendary Only
+      </label>
+    </div>
+    <div id="card-container"></div>
+    <div class="card" style="display: none;">
+      <div class="card-content">
+        <h2>Pokémon Name</h2>
+        <img src="" alt="Pokémon Sprite" />
+        <ul>
+          <li class="type-label">Type: </li>
+          <li class="ability-label">Ability: </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">
+    </div>
+  </body>
+</html>
